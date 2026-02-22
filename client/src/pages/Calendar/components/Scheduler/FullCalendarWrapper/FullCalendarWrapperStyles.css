@@ -1,0 +1,262 @@
+.calendar-wrapper .custom-time-label {
+  font-weight: bold;
+  width: 60px;
+  text-transform: uppercase;
+  text-align: right;
+  padding-right: 8px;
+  font-weight: 500;
+  font-size: 10px;
+}
+.calendar-wrapper .fc-daygrid-day-number {
+  padding: 2px !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500px !important;
+}
+.calendar-wrapper .fc-daygrid-day-frame.fc-scrollgrid-sync-inner {
+  padding: 1px;
+}
+/* .fc-daygrid-more-link.fc-more-link {
+  padding: 5px 2px !important;
+  border-radius: 50% !important;
+  width: auto !important;
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--color-cpl-Primary-dark-greyish-blue);
+} */
+.calendar-wrapper .fc-v-event {
+  background-color: transparent !important;
+  border: none !important;
+  /* width: 85% !important; */
+}
+/* .fc-event {
+  width: 100%;
+  border-radius: 4px !important;
+  overflow: hidden;
+  border: 1px solid var(--color-cpl-light-blue) !important;
+  padding: 0;
+  margin: 0 !important;
+  cursor: pointer !important;
+} */
+
+.calendar-wrapper {
+  /* overflow-x: scroll; */
+  width: 100%;
+}
+.resize-handle {
+  position: absolute;
+  right: 0px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.1);
+  fill: red;
+  z-index: 10;
+  border-color: transparent !important;
+}
+.resize-handle:active,
+.resize-handle:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.stripe-border {
+  padding: 1rem;
+  background: white;
+}
+
+.stripe-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding-left: 7px;
+  background: repeating-linear-gradient(
+    118deg,
+    var(--color-cpl-secondary-blue),
+    var(--color-cpl-secondary-blue) 4px,
+    var(--color-cpl-primary-blue) 4px,
+    var(--color-cpl-primary-blue) 8px
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  border-radius: 0.5rem;
+  z-index: -1;
+}
+.calendar-wrapper .fc-daygrid-event-harness {
+  margin-bottom: 1px;
+}
+
+.calendar-wrapper
+  .fc-day.fc-timegrid-col
+  .fc-timegrid-col-frame
+  .fc-timegrid-now-indicator-container
+  .fc-timegrid-now-indicator-line
+  div {
+  display: none !important;
+}
+.calendar-wrapper
+  .fc-timegrid-col-frame
+  .fc-timegrid-now-indicator-container
+  .fc-timegrid-now-indicator-arrow {
+  left: 9px !important;
+  border-color: transparent !important;
+  margin-top: -13px !important;
+}
+
+.calendar-wrapper .fc-day-today {
+  background-color: transparent !important;
+}
+
+.calendar-wrapper .fc-theme-standard td,
+.calendar-wrapper .fc-theme-standard th {
+  border-color: var(--color-cpl-secondary-grey-mediem) !important;
+}
+.calendar-wrapper .fc-theme-standard .fc-scrollgrid {
+  border: 0px !important;
+}
+
+.calendar-wrapper
+  .fc-timegrid-slot.fc-timegrid-slot-lane.fc-timegrid-slot-minor {
+  border-top-color: var(--color-cpl-secondary-grey-light) !important;
+  border-style: solid;
+}
+
+/* Dynamic slot height based on time range */
+.calendar-wrapper .fc-timegrid-slot {
+  height: 27px !important;
+}
+.fc-timegrid-slot-label-frame.fc-scrollgrid-shrink-frame {
+  margin-top: -15px;
+  /* display: block !important; */
+}
+
+.fc-timegrid-body
+  .fc-timegrid-slots
+  table
+  tbody
+  tr:first-child
+  .fc-timegrid-slot.fc-timegrid-slot-label.fc-scrollgrid-shrink
+  .fc-timegrid-slot-label-frame.fc-scrollgrid-shrink-frame {
+  margin-top: -10px !important;
+}
+
+/* .calendar-wrapper .fc-timegrid-slot-minor {
+  height: calc(var(--slot-height, 40px) / 2) !important;
+} */
+.calendar-wrapper .event-card {
+  overflow: hidden;
+}
+.calendar-wrapper .event-icon-section {
+  transition: all 300ms ease-in-out;
+}
+
+.calendar-wrapper .three-dots {
+  display: none;
+  transition: all 300ms ease-in-out;
+}
+
+.calendar-wrapper .event-card:hover .three-dots {
+  display: flex;
+}
+/* .event-card:hover .event-icon-section {
+  background-image: repeating-linear-gradient(
+    160deg,
+    var(--color-cpl-secondary-blue),
+    var(--color-cpl-secondary-blue) 8px,
+    var(--color-cpl-primary-blue) 8px,
+    var(--color-cpl-primary-blue) 9px
+  ) !important;
+  background-size: 100% 100% !important;
+} */
+
+.calendar-wrapper .fc-day.fc-daygrid-day {
+  padding: 2px;
+}
+.fc-timegrid-event-harness {
+  margin: 1px !important;
+}
+.calendar-wrapper .fc-timegrid-col-bg .fc-timegrid-bg-harness .fc-highlight {
+  background: transparent !important;
+}
+.calendar-wrapper .fc-resizing {
+  cursor: col-resize !important;
+  z-index: 11111 !important;
+}
+.calendar-wrapper .ellipsis-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block; /* or inline-block or flex child */
+  min-width: 0; /* Crucial for flex/grid layouts */
+}
+
+.calendar-wrapper .fc .fc-highlight {
+  background: none !important;
+}
+.calendar-wrapper .fc .fc-col-header-cell {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.calendar-wrapper .fc .fc-col-header-cell {
+  padding: 6px !important;
+}
+.calendar-wrapper .fc-daygrid-dot-event.fc-event-mirror,
+.calendar-wrapper .fc-daygrid-dot-event:hover {
+  background: transparent !important;
+}
+
+.calendar-wrapper .fc-event-dragging .fc-overlap-counter {
+  display: none !important;
+}
+
+.calendar-wrapper .fc-event .fc-overlap-counter {
+  pointer-events: none;
+}
+
+.calendar-wrapper .fc-event:hover .fc-overlap-counter {
+  pointer-events: auto;
+}
+
+.calendar-wrapper
+  .fc-timegrid-more-link.fc-more-link
+  .fc-timegrid-more-link-inner.fc-sticky,
+.calendar-wrapper .fc-daygrid-more-link,
+.calendar-wrapper .plusMoreCounter {
+  font-weight: 600;
+  z-index: 10000 !important;
+  color: var(--cpl-text-medium-dark) !important;
+  border: 1px solid var(--cpl-secondary-grey-mediem) !important;
+  width: 100%;
+  background-color: var(--cpl-secondary-grey-mediem) !important;
+  justify-content: center;
+  display: flex;
+}
+
+.calendar-side-panel {
+  transition:
+    max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.panel-visible {
+  max-width: 206px;
+  opacity: 1;
+}
+
+.panel-hidden {
+  max-width: 0px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calendar-wrapper .fc-timegrid-body {
+  border-right: 1px solid var(--color-cpl-secondary-grey-mediem) !important;
+}

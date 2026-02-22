@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    // ...
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@cpl/icon-library/*": ["./node_modules/@cpl/icon-library/dist/*"]
+    },
+    "jsx": "react-jsx"
+    // ...
+  }
+}

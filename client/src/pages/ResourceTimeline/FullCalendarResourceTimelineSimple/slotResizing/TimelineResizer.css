@@ -1,0 +1,77 @@
+/* TimelineResizer.css */
+.fc .fc-timeline-slot-lane {
+  position: relative;
+}
+
+.fc-timeline-slot-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-color: transparent;
+  cursor: col-resize;
+  z-index: 4;
+  transition: background-color 0.2s;
+}
+
+/* Specific styles for header resizers */
+.fc-timeline-header-resizer {
+  height: 100%;
+  background-color: transparent;
+  z-index: 5; /* Higher z-index for header resizers */
+}
+
+.fc-timeline-slot-resizer:hover,
+.fc-timeline-slot-resizer.resizing {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Make header resizers more visible on hover */
+.fc-timeline-header-resizer:hover,
+.fc-timeline-header-resizer.resizing {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Add visual indicator on hover */
+.fc-timeline-slot-resizer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 20px;
+  background-color: #999;
+  display: none;
+}
+
+.fc-timeline-slot-resizer:hover::after {
+  display: block;
+}
+
+/* Highlight the entire column being resized - both content and header */
+.fc-timeline-slot-resizing,
+.fc-col-header-cell.fc-timeline-slot-resizing,
+.fc-timeline-slots th.fc-timeline-slot-resizing {
+  background-color: rgba(0, 123, 255, 0.05) !important;
+  z-index: 2;
+} /* Ensure slots can have individual widths - both in content area and header */
+.fc .fc-timeline-slots td,
+.fc .fc-timeline-header .fc-col-header-cell,
+.fc .fc-timeline-slots th {
+  width: auto !important; /* Use !important to override FullCalendar's default behavior */
+  min-width: 50px;
+  box-sizing: border-box;
+  transition: width 0.05s ease-out; /* Add smooth transition for resizing */
+}
+
+/* Style for slots with custom width - both content and header */
+.fc .fc-timeline-slot[data-custom-width="true"],
+.fc .fc-timeline-header .fc-col-header-cell[data-custom-width="true"],
+.fc .fc-timeline-slots th[data-custom-width="true"] {
+  width: attr(data-custom-width-value px) !important;
+  min-width: attr(data-custom-width-value px) !important;
+  max-width: attr(data-custom-width-value px) !important;
+  flex: 0 0 auto !important; /* Prevent flexbox from resizing this slot */
+}

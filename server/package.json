@@ -1,0 +1,33 @@
+{
+  "name": "aloha-schedule-ui-service-server",
+  "version": "1.0.0",
+  "description": "Server to host React Web App",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "cross-env NODE_ENV=local nodemon server local",
+    "start:dev": "cross-env NODE_ENV=dev node server dev",
+    "start:qa": "cross-env NODE_ENV=qa node server qa",
+    "start:prod": "cross-env NODE_ENV=prod node server prod",
+    "test": "cross-env NODE_ENV=prod mocha --timeout 90000 tests/*.js --exit"
+  },
+  "dependencies": {
+    "@godaddy/terminus": "^4.10.2",
+    "body-parser": "^1.15.0",
+    "cookie-parser": "^1.4.0",
+    "dotenv-flow": "^4.1.0",
+    "ejs": "^3.1.6",
+    "express": "^4.17.1",
+    "morgan": "^1.7.0",
+    "underscore": "^1.13.3",
+    "uuid": "^8.3.2",
+    "winston": "^3.7.2"
+  },
+  "devDependencies": {
+    "chai": "^5.1.1",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.4.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
+  }
+}

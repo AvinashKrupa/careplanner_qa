@@ -1,0 +1,118 @@
+# Docker
+# Build and push an image to Azure Container Registry
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+  branches:
+    include:
+      - main
+      - betamain
+      - master
+      - betamaster
+      - uat
+      - stg
+      - qa
+      - develop
+
+resources:
+  - repo: self
+
+variables:
+  - group: API_Keys
+
+  - name: dockerRegistryServiceConnection
+    value: 'AlohaAllCRs'
+
+  - name: containerRegistry
+    value: 'alohaallcrs.azurecr.io'
+
+  - name: dockerfilePath
+    value: '$(Build.SourcesDirectory)/Dockerfile'
+
+  - name: tag
+    value: '$(Build.BuildId)'
+
+  - name: npmFeed
+    value: 'NitroDesignSystem'
+
+  - name: vmImageName
+    value: 'ubuntu-latest'
+
+stages:
+  - stage: Build
+    displayName: Build and push stage
+    jobs:
+      - job: Build
+        displayName: Build
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - script: |
+              if [ "$(Build.SourceBranchName)" == "main" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-prod"
+                echo "##vso[task.setvariable variable=BUILD_MODE]prod"
+              elif [ "$(Build.SourceBranchName)" == "master" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-prod"
+                echo "##vso[task.setvariable variable=BUILD_MODE]prod"
+              elif [ "$(Build.SourceBranchName)" == "betamaster" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-beta"
+                echo "##vso[task.setvariable variable=BUILD_MODE]beta"
+              elif [ "$(Build.SourceBranchName)" == "stg" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-stg"
+                echo "##vso[task.setvariable variable=BUILD_MODE]stg"
+              elif [ "$(Build.SourceBranchName)" == "uat" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-uat"
+                echo "##vso[task.setvariable variable=BUILD_MODE]uat"
+              elif [ "$(Build.SourceBranchName)" == "develop" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-dev"
+                echo "##vso[task.setvariable variable=BUILD_MODE]dev"
+              elif [ "$(Build.SourceBranchName)" == "qa" ]; then
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice-qa"
+                echo "##vso[task.setvariable variable=BUILD_MODE]qa"
+              else
+                echo "##vso[task.setvariable variable=imageRepository]scheduleuiservice"
+                echo "##vso[task.setvariable variable=BUILD_MODE]prod"
+              fi
+            displayName: Set image repository based on branch
+          - task: npmAuthenticate@0
+            displayName: 'Authenticate Azure Artifacts Feed'
+            inputs:
+              workingFile: '.npmrc'
+              feed: '$(npmFeed)'
+
+          - task: Docker@2
+            displayName: Login to Azure ACR
+            inputs:
+              command: login
+              containerRegistry: $(dockerRegistryServiceConnection)
+
+          - task: Docker@2
+            displayName: Build an Docker Image
+            inputs:
+              command: build
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              buildContext: $(Build.SourcesDirectory)
+              tags: |
+                latest
+                $(tag)
+              arguments: |
+                --build-arg NODE_ENV="production"
+                --build-arg BUILD_MODE="$(BUILD_MODE)"
+
+          - task: Docker@2
+            displayName: Push an Image to ACR
+            inputs:
+              command: push
+              repository: $(imageRepository)
+              tags: |
+                latest
+                $(tag)
+              containerRegistry: $(dockerRegistryServiceConnection)
+
+          - task: Docker@2
+            displayName: Logout to Azure ACR
+            inputs:
+              command: logout
+              containerRegistry: $(dockerRegistryServiceConnection)

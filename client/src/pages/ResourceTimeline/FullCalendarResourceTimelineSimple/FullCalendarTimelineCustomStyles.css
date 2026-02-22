@@ -1,0 +1,129 @@
+.fc .fc-datagrid-cell-cushion {
+  padding: 0px;
+  height: 100%;
+  width: 100%;
+}
+
+.fc-timeline-slot-cushion {
+  color: var(--cpl-text-dark);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.fc-h-event {
+  border: none !important;
+  padding: 0px !important;
+  background-color: transparent !important;
+}
+
+.fc .fc-timeline-header-row-chrono .fc-timeline-slot-frame {
+  justify-content: center;
+}
+.fc .fc-timeline-header-row,
+.fc .fc-resource-header {
+  height: 50px;
+}
+
+/* Resource area header row */
+.fc .fc-resource-area .fc-scrollgrid-sync-table thead {
+  height: 50px; /* change row height */
+}
+.fc-datagrid-header thead th {
+  height: 50px;
+}
+.fc-datagrid-cell-frame {
+  height: 100%;
+}
+
+.fc-theme-standard td {
+  border-bottom: none;
+  border-top: none;
+}
+.fc-datagrid-body tr {
+  margin-bottom: 12px; /* adds gap below each resource */
+}
+
+.fc .fc-timeline-now-indicator-line div {
+  display: none !important;
+}
+.fc .fc-timeline-now-indicator-arrow {
+  border-color: transparent !important;
+  margin-top: -1px !important;
+}
+
+.fc .fc-timeline-now-indicator-line {
+  background: rgb(255, 255, 255) !important;
+  height: 100% !important;
+  width: 2px !important;
+  z-index: 9999 !important;
+  border-color: var(--cpl-primary-blue) !important;
+  border-style: dashed !important;
+}
+
+.fc-media-screen {
+  margin: 8px;
+}
+.fc-timeline-header {
+  /* border: 1px solid var(--cpl-secondary-light-grey) !important; */
+}
+/* .fc-direction-ltr .fc-timeline-slot {
+  border-color: var(--cpl-secondary-light-grey) !important;
+} */
+
+.fc-timeline-slot,
+.fc-timeline-slot-frame,
+.fc-timeline-lane,
+.fc-resource,
+.fc-resource-cell,
+.fc-timeline-body table,
+.fc-timeline-body td,
+.fc-timeline-body th {
+  border-color: var(--cpl-secondary-light-grey) !important;
+}
+.fc .fc-timeline-slot-minor {
+  border-color: var(--cpl-border-color-light) !important;
+  border-style: solid !important;
+}
+
+.fc-scrollgrid-section-header .fc-scroller {
+  overflow-y: hidden !important;
+}
+.my-resource-header {
+  border: none !important;
+}
+/* .fc .fc-scrollgrid-section table {
+  height: 1px !important;
+} */
+table.fc-datagrid-body {
+  height: 0px;
+}
+
+.fc-resource-timeline
+  > table:first-of-type
+  > tbody
+  > tr:first-child
+  > td:first-child {
+  background-color: var(--cpl-secondary-blue-light); /* your color */
+}
+
+.fc-datagrid-body tr .fc-datagrid-cell-frame {
+  padding-left: 0.75rem; /* px-3 */
+  padding-right: 0.75rem; /* px-3 */
+  padding-top: 0.5rem; /* py-2 */
+  padding-bottom: 0.5rem; /* py-2 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  background-color: #fff; /* bg-white */
+  height: auto; /* h-auto */
+  margin-bottom: 0.75rem; /* mb-3 */
+  display: flex;
+  min-height: 60px !important;
+}
+
+.fc-resource-timeline .fc-timeline-lane {
+  min-height: 60px !important; /* change 50px as per your need */
+}
+.fc-timeline-lane-frame {
+  background-color: var(--cpl-timeline-bg);
+  min-height: 60px !important;
+  margin-bottom: 0.75rem; /* mb-3 */
+}
